@@ -1,5 +1,6 @@
 package com.gabtrax.supermercado.producto;
 
+import com.gabtrax.supermercado.exception.RecursoNoEncontradoException;
 import com.gabtrax.supermercado.producto.dto.ProductoResponse;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,9 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class ProductoService {
     private final ProductoRepository repository;
+    public ProductoResponse buscarPorId(Integer id){
+        return repository.findById(id).map(ProductoResponse::from).orElseThrow(() -> new RecursoNoEncontradoException("producto", id));
+    }
 
     public List<ProductoResponse> listar (Integer stockMax){
         List<Producto> productos = stockMax == null ? repository.findAllByOrderByIdAsc()

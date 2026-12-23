@@ -2,10 +2,7 @@ package com.gabtrax.supermercado.producto;
 
 import com.gabtrax.supermercado.producto.dto.ProductoResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -17,6 +14,10 @@ public class ProductoController {
     @GetMapping
     public List<ProductoResponse> listar(@RequestParam(required = false)Integer stockMax){
         return service.listar(stockMax);
+    }
+    @GetMapping("/{id}")
+    public ProductoResponse buscarPorId(@PathVariable Integer id){
+        return service.buscarPorId(id);
     }
     @GetMapping("/sin-ventas")
     public List<ProductoResponse> sinVentas(){

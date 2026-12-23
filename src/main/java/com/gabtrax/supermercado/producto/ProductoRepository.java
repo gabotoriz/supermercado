@@ -22,4 +22,5 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     """, nativeQuery = true)
     List<Producto> findSinVentas();
 
+    List<Producto> id(Integer id);
 }
